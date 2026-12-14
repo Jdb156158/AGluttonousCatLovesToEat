@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="360" viewBox="0 0 480 360" fill="#332043" stroke="#332043" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="eyes" stroke="none">
+      <ellipse cx="-16" rx="5" ry="7"/>
+      <ellipse cx="16" rx="5" ry="7"/>
+      <circle cx="-17.5" cy="-2.5" r="1.8" fill="white"/>
+      <circle cx="14.5" cy="-2.5" r="1.8" fill="white"/>
+    </g>
+    <g id="blush" fill="#ff8192" stroke="none">
+      <ellipse cx="-25" cy="6" rx="6" ry="3.5"/>
+      <ellipse cx="25" cy="6" rx="6" ry="3.5"/>
+    </g>
+    <path id="star" d="M0-11Q2-2 10 0Q2 2 0 11Q-2 2-10 0Q-2-2 0-11Z"/>
+    <g id="fish">
+      <path fill="currentColor" d="M57 41Q54 26 66 19C49 13 33 20 31 41Z"/>
+      <path fill="currentColor" d="M41 59Q28 40 15 38C5 37 17 54 16 63C15 73 6 88 16 87Q30 84 41 68Z"/>
+      <path fill="none" stroke-width="3.5" d="M24 58L33 62L24 68"/>
+      <path fill="currentColor" d="M31 65C31 43 49 30 69 30C90 30 108 44 108 64C108 85 86 95 66 95C44 95 31 81 31 65Z"/>
+      <path fill="#fffbdc" stroke="none" d="M36 73Q50 82 72 71Q89 63 105 69C98 98 47 99 36 73Z"/>
+      <path fill="#332043" opacity=".18" stroke="none" d="M47 40Q46 52 51 56Q57 57 57 35ZM61 34Q61 45 66 46Q71 45 71 33ZM35 70Q65 101 105 67C98 99 42 100 35 70Z"/>
+      <path fill="currentColor" stroke-width="4" d="M58 65C44 58 40 63 46 71Q54 80 61 72"/>
+      <ellipse cx="78" cy="56" rx="6" ry="8" stroke="none"/>
+      <circle cx="76" cy="53" r="2.3" fill="white" stroke="none"/>
+      <ellipse cx="69" cy="66" rx="6.5" ry="3.5" fill="#ff8181" stroke="none"/>
+      <path fill="none" stroke-width="4" d="M88 65Q92 72 97 64"/>
+      <path fill="none" stroke="white" stroke-width="5" d="M54 40Q61 36 70 37"/>
+    </g>
+    <g id="bell">
+      <path fill="#fe415f" d="M15 54C-1 36 26 7 43 23Q46 26 43 30L22 54Q18 58 15 54Z"/>
+      <path fill="none" stroke="#ffe1b9" stroke-width="4" d="M19 40Q21 33 29 29"/>
+    </g>
+    <g id="toe">
+      <ellipse fill="#ff8dab" rx="11" ry="15"/>
+      <path fill="#ec507f" stroke="none" d="M-8 3Q1 10 8 0Q7 12 0 12Q-6 12-8 3"/>
+      <ellipse cx="-3" cy="-5" rx="3" ry="4" fill="white" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- Salmon nigiri -->
+  <g>
+    <path fill="#fffdf0" d="M19 50C19 32 102 32 102 54L101 75Q101 98 78 99H41Q19 99 19 77Z"/>
+    <path fill="#e7d7f1" stroke="none" d="M22 55H99L98 77Q98 96 77 96H42Q27 96 24 84Q34 91 67 90Q93 90 91 64L22 66Z"/>
+    <path d="M19 58Q8 58 12 48Q19 23 48 21Q68 19 84 23Q102 27 108 48Q111 58 101 58Z" fill="#ff734b"/>
+    <path d="M15 50Q47 55 105 47Q108 55 102 55H19Q13 55 15 50Z" fill="#ef3d46" stroke="none"/>
+    <path d="M28 54Q31 37 51 24M51 54Q55 35 71 24M73 54Q76 37 87 28M94 54L99 40" stroke="#ffdf9c" stroke-width="6" fill="none"/>
+    <path stroke="#fffde3" stroke-width="5" d="M24 38Q29 32 35 30M43 28L44 28"/>
+    <g transform="translate(60 73)">
+      <use xlink:href="#blush"/>
+      <use xlink:href="#eyes"/>
+      <path d="M-7 2H7Q6 12 0 12Q-6 12-7 2" fill="#f25273" stroke-width="3.5"/>
+    </g>
+  </g>
+
+  <!-- Drumstick -->
+  <g transform="translate(120)">
+    <path fill="#fffae6" d="M51 78L39 90C45 107 21 115 20 100C5 98 12 74 29 81L41 67Z"/>
+    <path fill="none" stroke="#dfc8dc" stroke-width="4" d="M24 96Q32 101 35 92"/>
+    <path fill="#ffa23e" d="M35 72C27 62 41 55 42 43C44 15 75 3 96 24C117 45 107 74 78 78C64 79 60 93 49 86Z"/>
+    <path fill="#e86831" stroke="none" d="M36 67Q48 68 60 64C94 61 102 49 95 27C112 46 104 73 77 75C65 76 58 90 50 83L37 70Z"/>
+    <path stroke="#ffcf68" fill="#ffcf68" stroke-width="4" d="M52 37Q58 18 76 22Q93 25 85 29Q65 27 52 37Z"/>
+    <path d="M52 36Q57 27 68 25M78 25L79 25" stroke="#fff7c6" stroke-width="5" fill="none"/>
+    <g transform="translate(73 48) rotate(21)">
+      <path fill="none" stroke-width="4" d="M-20 0Q-16-9-11 0M10 0Q14-9 19 0"/>
+      <path d="M-7 3H6Q5 14-1 14Q-6 14-7 3" fill="#ff576a" stroke-width="3.5"/>
+    </g>
+  </g>
+
+  <!-- Fish -->
+  <use xlink:href="#fish" x="240" color="#39dfe3"/>
+
+  <!-- Roasted sweet potato -->
+  <g transform="translate(360)">
+    <path fill="none" stroke="#fff7da" stroke-width="6" d="M31 44C36 34 18 31 29 18M49 33C55 25 40 21 48 11"/>
+    <path fill="#e4457f" d="M13 101Q21 93 23 82C25 58 43 39 63 34L93 27Q110 41 100 64C87 97 50 102 30 100Q18 104 13 101Z"/>
+    <path fill="#ab305e" stroke="none" d="M25 95Q29 82 39 88Q76 86 98 56C92 88 59 99 30 97Z"/>
+    <path fill="#ffab30" d="M55 47C51 23 81 13 100 30C121 50 95 77 70 65Q57 58 55 47Z"/>
+    <path fill="#ffe36d" stroke="none" d="M62 43C60 28 86 23 96 40C108 60 67 67 62 43Z"/>
+    <path fill="none" stroke="#fffad3" stroke-width="5" d="M65 39Q68 33 78 33"/>
+    <path fill="none" stroke="#ff9aa5" stroke-width="4" d="M32 69L36 63M42 57L43 56"/>
+    <g transform="translate(52 75) rotate(-21)">
+      <path fill="none" stroke-width="4.2" d="M-15-6L-8 0L-16 3M13-5L8 0L16 4"/>
+      <ellipse fill="#332043" stroke="none" cy="4" rx="4" ry="5"/>
+    </g>
+  </g>
+
+  <!-- Golden fish -->
+  <g transform="translate(0 120)">
+    <use xlink:href="#fish" color="#ffc432"/>
+    <use xlink:href="#star" transform="translate(92 24)" fill="#ffe440" stroke-width="3"/>
+    <use xlink:href="#star" transform="translate(26 94) scale(.8)" fill="#fff083" stroke-width="3"/>
+  </g>
+
+  <!-- Rocket -->
+  <g transform="translate(186 180) rotate(34) translate(-60 -60)">
+    <path fill="#ff9732" d="M46 76Q38 92 60 115Q82 94 74 77Z"/>
+    <path fill="#fff980" stroke="none" d="M60 105Q45 85 60 86Q74 85 60 105Z"/>
+    <path fill="#fa415e" d="M39 51Q19 59 22 91L45 77H75L98 91Q102 60 81 51Z"/>
+    <path fill="#8d729d" d="M45 70H75L78 83H42Z"/>
+    <path fill="#fffdf2" d="M60 5Q24 31 42 74H78Q96 30 60 5Z"/>
+    <path fill="#d6d1f0" stroke="none" d="M72 25Q83 56 62 71H76Q84 44 72 25Z"/>
+    <path fill="#ff5161" d="M41 30Q47 15 60 5Q73 15 79 30Z"/>
+    <circle cx="60" cy="50" r="11" fill="#3fcbea" stroke-width="4"/>
+    <circle cx="57" cy="47" r="4" fill="white" stroke="none"/>
+  </g>
+
+  <!-- Alarm -->
+  <g transform="translate(242 122) scale(.97)">
+    <path d="M42 80L29 104M78 80L91 104" stroke-width="9"/>
+    <use xlink:href="#bell"/>
+    <use xlink:href="#bell" transform="translate(120 0) scale(-1 1)"/>
+    <path d="M60 20V29M53 17H67" stroke-width="7"/>
+    <circle cx="60" cy="63" r="40" fill="#ef375c"/>
+    <circle cx="60" cy="63" r="30.5" fill="#fff9df" stroke-width="4"/>
+    <path fill="none" stroke="#f2c899" stroke-width="4" d="M35 65Q35 40 60 38"/>
+    <path fill="none" d="M60 44V63L76 72"/>
+    <circle cx="60" cy="63" r="4" fill="#e53d54" stroke="none"/>
+  </g>
+
+  <!-- Poo -->
+  <g transform="translate(362 125) scale(.97)">
+    <path fill="#a95334" d="M29 98C6 98 4 71 25 66Q17 48 39 42Q32 31 52 26Q60 24 57 14Q79 19 78 41Q101 46 95 65C116 71 115 98 92 98Z"/>
+    <path fill="#cd7943" stroke="none" d="M22 87Q5 70 40 68Q9 53 52 44Q30 34 61 28L67 22Q81 38 58 44Q94 42 85 63Q102 90 22 87Z"/>
+    <path d="M25 66Q32 70 40 67M95 65Q91 68 83 68M39 42Q45 45 53 43M78 41L72 43" stroke-width="4" fill="none"/>
+    <path d="M33 56Q35 51 42 51M22 82Q23 78 29 77" stroke="#ffb671" fill="none" stroke-width="5"/>
+    <g transform="translate(60 67)">
+      <ellipse rx="9" ry="11" cx="-14" fill="white" stroke-width="3"/>
+      <ellipse rx="9" ry="11" cx="14" fill="white" stroke-width="3"/>
+      <path d="M-12-1V3M12-1V3"/>
+      <path d="M-7 13Q0 7 7 13" stroke-width="4" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Slide sandal -->
+  <g transform="translate(62 297) rotate(35) translate(-60 -60)">
+    <path fill="#2776be" d="M31 40C31 3 89 3 89 40V90C88 123 33 123 31 90Z"/>
+    <path fill="#60edd7" d="M31 39C31 2 89 2 89 39V83C87 114 33 114 31 83Z"/>
+    <ellipse cx="60" cy="79" rx="19" ry="16" fill="#1dc3bb" stroke="none"/>
+    <path fill="#33c3e4" d="M27 40Q60 14 93 40V70Q60 52 27 70Z"/>
+    <path d="M34 48Q60 29 86 48" fill="none" stroke="#fffcd3" stroke-width="7"/>
+    <path d="M34 58Q60 41 86 58" fill="none" stroke="#ff7491" stroke-width="6"/>
+  </g>
+
+  <!-- High score -->
+  <g transform="translate(120 240)">
+    <path fill="#ffb322" d="M36 24H12Q10 65 45 63L42 52Q25 50 24 35H36ZM84 24H108Q110 65 75 63L78 52Q95 50 96 35H84Z"/>
+    <path fill="#ffab1f" d="M53 68Q55 84 43 89H77Q65 84 67 68Z"/>
+    <path fill="#ffcf35" d="M29 18Q28 74 60 74Q92 74 91 18Z"/>
+    <path fill="#f69317" stroke="none" d="M37 54Q78 78 78 20H88Q87 67 63 71Q46 73 37 54Z"/>
+    <path fill="#ffed71" d="M32 25Q23 25 23 18Q23 11 32 11H88Q97 11 97 18Q97 25 88 25Z"/>
+    <path fill="#fffbd6" stroke="#ed801a" stroke-width="2.5" d="M60 31L66 42L78 44L69 53L71 65L60 59L49 65L51 53L42 44L54 42Z"/>
+    <path fill="#ffa335" d="M39 88H81Q87 88 88 94L90 105H30L32 94Q33 88 39 88Z"/>
+    <path stroke="#fff093" d="M43 95H77"/>
+  </g>
+
+  <!-- Life -->
+  <g transform="translate(240 240)">
+    <path fill="#ff4966" d="M60 36C36 2-6 28 18 65Q28 81 60 103Q99 77 106 57C119 20 77 6 60 36Z"/>
+    <path fill="#dc2753" stroke="none" d="M22 65Q78 111 105 44Q108 66 60 100Q35 83 22 65Z"/>
+    <path fill="#ff7583" stroke="none" d="M16 43Q27 6 58 40Q79 14 99 34Q79 21 61 55Q34 23 16 43Z"/>
+    <path stroke="white" d="M24 47Q24 37 35 34M25 56L26 57" stroke-width="7" fill="none"/>
+  </g>
+
+  <!-- Paw pad -->
+  <g transform="translate(362 242) scale(.96)">
+    <use xlink:href="#toe" transform="translate(22 51) rotate(-28)"/>
+    <use xlink:href="#toe" transform="translate(46 30) rotate(-11)"/>
+    <use xlink:href="#toe" transform="translate(75 30) rotate(11)"/>
+    <use xlink:href="#toe" transform="translate(99 51) rotate(28)"/>
+    <path fill="#ff8dab" d="M60 52Q73 52 80 67C107 89 88 111 69 102Q59 98 51 102C32 111 13 89 40 67Q47 52 60 52Z"/>
+    <path fill="#ec507f" stroke="none" d="M30 83Q33 96 54 90Q60 88 67 90Q89 97 90 83Q92 110 63 98Q59 97 54 98Q29 109 30 83Z"/>
+    <path d="M43 78L48 72" stroke="white" stroke-width="7"/>
+  </g>
+</svg>

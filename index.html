@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#25208c">
+  <title>馋猫大作战</title>
+  <link rel="stylesheet" href="game.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="honey" x2="0" y2="1">
+        <stop stop-color="#fffbea"/><stop offset=".95" stop-color="#ffda6e"/>
+      </linearGradient>
+      <symbol id="arrow" viewBox="0 0 50 66">
+        <path d="M28 6C36-1 46 4 46 15V21Q46 24 42 28L34 35L43 43C50 51 45 66 34 63Q31 63 27 60L6 42Q-1 35 6 26Z" fill="#ff9150" stroke="#3e1948" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M29 8C38 1 49 13 40 21L28 32L41 43C49 52 37 62 29 55L8 37Q3 32 8 27Z" fill="url(#honey)"/>
+        <path d="M12 28L31 11Q34 9 37 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 28 32"><path d="M2 6Q2-1 9 3L24 12Q31 16 24 20L9 29Q2 33 2 26Z"/></symbol>
+      <symbol id="move" viewBox="0 0 46 24">
+        <path d="M10 4L2 12L10 20M36 4L44 12L36 20M3 12H43" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="game">
+    <div id="stars" aria-hidden="true"></div>
+    <canvas id="field" aria-label="左右移动猫咪，接美食，躲红叉" hidden></canvas>
+    <header>
+      <div class="counter" id="record"><i class="item trophy"></i>最高分 <b id="best">0</b></div>
+      <div id="status" hidden>
+        <div class="counter"><i class="item sushi"></i><b id="score">0</b></div>
+        <div id="lives"><i class="item heart"></i><i class="item heart"></i><i class="item heart"></i></div>
+      </div>
+      <div id="meter" role="meter" aria-label="体重（千克）" aria-valuemin="0" aria-valuemax="12" hidden>
+        <div id="fill"></div>
+        <strong id="weight"></strong>
+      </div>
+      <nav>
+        <button class="round" id="sound" aria-label="音效" aria-pressed="true">
+          <svg viewBox="0 0 28 28" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+            <path d="M3 10H7L13 5V23L7 18H3Z" fill="currentColor"/>
+            <path class="on" d="M18 10Q22 14 18 18M22 6Q30 14 22 22"/>
+            <path class="off" d="M18 11L25 18M18 18L25 11"/>
+          </svg>
+        </button>
+        <button class="round" id="help" aria-label="玩法说明">
+          <svg viewBox="0 0 28 28">
+            <path d="M7.7 9C7.9 2 21 1.6 20.4 9.5C20.1 14.2 14 13 14 17.3" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+            <circle cx="14" cy="23" r="2.5"/>
+          </svg>
+        </button>
+        <button class="round" id="pause" aria-label="暂停" hidden>
+          <svg viewBox="0 0 28 28"><rect x="5" y="4" width="6.5" height="20" rx="2"/><rect x="16.5" y="4" width="6.5" height="20" rx="2"/></svg>
+        </button>
+      </nav>
+    </header>
+    <section id="home">
+      <h1><img src="assets/title.png" alt="馋猫大作战" draggable="false"></h1>
+      <div class="decor" aria-hidden="true">
+        <i class="item sushi"></i><i class="item fish"></i><i class="item chicken"></i><i class="item yam"></i>
+      </div>
+      <div class="chooser" aria-label="切换角色">
+        <button class="prev" aria-label="上一个角色"><svg><use href="#arrow"/></svg></button>
+        <div class="pedestal">
+          <img class="cloud" src="assets/cloud.svg" alt="" draggable="false">
+          <div class="cat" id="hero" role="img"></div>
+          <div class="nameplate"><i class="item paw"></i><span id="name" aria-live="polite"></span></div>
+        </div>
+        <button class="next" aria-label="下一个角色"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <button class="primary" id="start"><svg><use href="#play"/></svg>开始游戏</button>
+      <p class="hint" id="intro"><svg><use href="#move"/></svg><span class="keys">拖动或按 <kbd>←</kbd> <kbd>→</kbd> 移动</span><span class="touch">左右拖动，接住美食</span></p>
+    </section>
+    <p class="hint" id="tip" hidden>跑动减重 · 躲开红叉 · 别吃到 12 kg</p>
+    <dialog id="sheet" aria-labelledby="heading">
+      <h2 id="heading"></h2>
+      <section id="rules">
+        <p><i class="item sushi"></i><span>接美食加分，也会变胖。<br>体重达到 <b>12 kg</b> 就会吃撑！</span></p>
+        <p><i class="item yam"></i><span>左右跑动就能减重，<br>烤红薯能让你排气减掉 <b>1.5 kg</b>。</span></p>
+        <p><i class="item rocket"></i><span>火箭帮你加速燃脂，<br>小金鱼一条就值 <b>5 分</b>。</span></p>
+        <p><i class="item clock"></i><span>碰到红叉会掉一颗心，<br>三颗心用完，游戏结束。</span></p>
+      </section>
+      <div id="result" hidden>
+        <div class="cat" id="finalCat"></div>
+        <p id="reason"></p>
+        <div class="stats">
+          <div><span>得分</span><b id="total"></b></div>
+          <div><span>最重</span><b id="peak"></b></div>
+          <div><span>跑掉</span><b id="loss"></b></div>
+        </div>
+      </div>
+      <button id="confirm" class="primary"></button>
+      <button id="back">返回选角</button>
+    </dialog>
+  </main>
+</body>
+</html>
