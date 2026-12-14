@@ -4,7 +4,13 @@ const $ = id => document.getElementById(id);
 const field = $('field');
 const ctx = field.getContext('2d');
 const sheet = $('sheet');
-const cats = ['蜜桃', '芝麻'];
+const cats = [
+  { name: '蜜桃', breed: '粉猫', row: 0 },
+  { name: '芝麻', breed: '黑猫', row: 1 },
+  { name: '蛋黄', breed: '橘猫', file: 'yolk.png' },
+  { name: '摩卡', breed: '暹罗猫', file: 'mocha.png' },
+  { name: '花卷', breed: '三花猫', file: 'calico.png' }
+];
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -15,12 +21,19 @@ function save(key, value) {
   try { localStorage.setItem('snack-cat-' + key, value); } catch { /* Private browsing. */ }
 }
 
-const [idle, action, items, cloud] = ['cats.png', 'actions.png', 'snacks.svg', 'cloud.svg'].map(file => {
-  const img = new Image();
-  img.src = 'assets/' + file;
-  return img;
-});
-let selected = read('cat') === '1' ? 1 : 0;
+const images = new Map();
+function image(file) {
+  if (!images.has(file)) {
+    const img = new Image();
+    img.src = 'assets/' + file;
+    images.set(file, img);
+  }
+  return images.get(file);
+}
+const items = image('snacks.svg'), cloud = image('cloud.svg');
+let idle, action;
+const savedCat = Number(read('cat'));
+let selected = Number.isInteger(savedCat) && cats[savedCat] ? savedCat : 0;
 let best = Number(read('best')) || 0;
 let sound = read('sound') !== 'off';
 let audio, round, width, height, itemSize, baseSize, floor, lastTime, frame;
@@ -55,14 +68,33 @@ for (let i = 0; i < 48; i++) {
   $('stars').append(star);
 }
 
+function showPose(element, sprite) {
+  element.style.backgroundImage = 'url("' + sprite.img.src + '")';
+  element.style.backgroundPositionY = sprite.row * 100 + '%';
+}
+
 function showCat() {
-  $('game').style.setProperty('--fur', selected ? '100%' : '0%');
-  $('name').textContent = cats[selected];
-  $('hero').setAttribute('aria-label', selected ? '黑猫芝麻' : '粉猫蜜桃');
+  const { name, breed, file, row } = cats[selected];
+  // The first pair share two sheets. Each new cat has both rows on one sheet.
+  idle = { img: image(file || 'cats.png'), row: row ?? 0 };
+  action = { img: image(file || 'actions.png'), row: row ?? 1 };
+  showPose($('hero'), idle);
+  $('name').textContent = name;
+  $('hero').setAttribute('aria-label', breed + name);
+  const current = idle;
+  $('start').disabled = true;
+  $('startLabel').textContent = '加载中…';
+  Promise.all([idle.img, action.img].map(img => img.decode())).then(() => {
+    if (current !== idle) return;
+    $('start').disabled = false;
+    $('startLabel').textContent = '开始游戏';
+  }).catch(() => {
+    if (current === idle) $('startLabel').textContent = '请刷新重试';
+  });
 }
 
 function switchCat(direction) {
-  selected = 1 - selected;
+  selected = (selected + direction + cats.length) % cats.length;
   showCat();
   save('cat', selected);
   pop(370, 780);
@@ -157,8 +189,8 @@ function finish(cause) {
     best = round.score;
     save('best', best);
   }
-  $('reason').textContent = cats[selected] + cause;
-  $('finalCat').classList.toggle('dizzy', round.lives === 0);
+  $('reason').textContent = cats[selected].name + cause;
+  showPose($('finalCat'), round.lives === 0 ? action : idle);
   $('total').textContent = round.score;
   $('peak').textContent = displayWeight(round.peak) + ' kg';
   $('loss').textContent = round.loss.toFixed(1) + ' kg';
@@ -338,7 +370,8 @@ function drawCat() {
   else if (r.direction) { pose = 1; sheet = step ? action : idle; }
   if (r.hit > 0 && r.hit < .84 && Math.sin(r.hit * 30) < 0) ctx.globalAlpha = .47;
   if (r.direction === 1 && pose === 1) ctx.scale(-1, 1);
-  ctx.drawImage(sheet, pose * 512, selected * 512, 512, 512, -s/2, -s * .96 - bounce, s, s);
+  const w = sheet.img.naturalWidth / 3, h = sheet.img.naturalHeight / 2;
+  ctx.drawImage(sheet.img, pose * w, sheet.row * h, w, h, -s/2, -s * .96 - bounce, s, s);
   ctx.restore();
 }
 

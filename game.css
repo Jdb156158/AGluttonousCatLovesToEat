@@ -90,7 +90,7 @@ h1 img { display: block; width: 100%; }
 }
 .pedestal { width: var(--hero); height: 100%; position: relative; animation: bob 3.6s ease-in-out infinite; }
 .cloud { width: 124%; position: absolute; left: -12%; top: 83%; filter: drop-shadow(0 5px 0 #79318733); }
-.cat { width: 100%; aspect-ratio: 1; position: relative; background: url(assets/cats.png) 0 var(--fur, 0%) / 300% 200% no-repeat; }
+.cat { width: 100%; aspect-ratio: 1; position: relative; background: 0 0 / 300% 200% no-repeat; }
 .nameplate {
   display: flex; gap: .34em; align-items: center; justify-content: center;
   position: absolute; left: 50%; top: 108%; translate: -50% -50%; white-space: nowrap;
@@ -152,7 +152,6 @@ h2 { font-size: 1.85em; font-weight: 900; letter-spacing: .07em; -webkit-text-st
 dialog .primary { margin: 1.25em auto .55em; font-size: 1.32em; }
 #back { font-size: 1em; margin: 1.45em auto -.45em; padding: .5em; color: #784264; }
 #finalCat { width: min(18dvh,145px); margin: .8em auto; background-position-x: 100%; }
-#finalCat.dizzy { background-image: url(assets/actions.png); }
 #reason { font-size: .96em; }
 .stats { display: flex; margin-top: 1.35em; }
 .stats div { display: grid; gap: .1em; width: 33.3%; }

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#25208c">
   <title>馋猫大作战</title>
-  <link rel="stylesheet" href="game.css">
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="game.css?v=5cats">
+  <script defer src="game.js?v=5cats"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -71,7 +71,7 @@
         </div>
         <button class="next" aria-label="下一个角色"><svg><use href="#arrow"/></svg></button>
       </div>
-      <button class="primary" id="start"><svg><use href="#play"/></svg>开始游戏</button>
+      <button class="primary" id="start" disabled><svg><use href="#play"/></svg><span id="startLabel">加载中…</span></button>
       <p class="hint" id="intro"><svg><use href="#move"/></svg><span class="keys">拖动或按 <kbd>←</kbd> <kbd>→</kbd> 移动</span><span class="touch">左右拖动，接住美食</span></p>
     </section>
     <p class="hint" id="tip" hidden>跑动减重 · 躲开红叉 · 别吃到 12 kg</p>
